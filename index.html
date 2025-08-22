@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Map | Интерактивная карта путешествий</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>Travel Map</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#map" class="nav-link">Карта</a>
+                <a href="#timeline" class="nav-link">Хронология</a>
+                <a href="#skills" class="nav-link">Навыки</a>
+                <a href="#stats" class="nav-link">Статистика</a>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Мои путешествия по миру</h1>
+            <p>Интерактивная карта с историями, фотографиями и впечатлениями</p>
+        </div>
+    </section>
+
+    
+    <section id="map" class="section map-section">
+        <div class="container">
+            <h2 class="section-title">Карта путешествий</h2>
+            <p class="section-subtitle">Нажмите на маркеры, чтобы узнать больше о каждом городе</p>
+            
+            <div class="map-container">
+                <svg viewBox="0 0 1000 500" class="world-map">
+                    
+                    <path d="M150,100 L200,80 L250,90 L300,70 L350,80 L400,60 L450,70 L500,50 L550,60 L600,40 L650,50 L700,30 L750,40 L800,20 L850,30 L850,100 L800,120 L750,110 L700,130 L650,120 L600,140 L550,130 L500,150 L450,140 L400,160 L350,150 L300,170 L250,160 L200,180 L150,170 Z" 
+                          fill="#2c3e50" stroke="#34495e" stroke-width="2"/>
+                    <path d="M100,200 L150,180 L200,200 L250,180 L300,200 L350,180 L400,200 L450,180 L500,200 L550,180 L600,200 L650,180 L700,200 L750,180 L800,200 L850,180 L850,250 L800,270 L750,260 L700,280 L650,270 L600,290 L550,280 L500,300 L450,290 L400,310 L350,300 L300,320 L250,310 L200,330 L150,320 L100,340 Z" 
+                          fill="#34495e" stroke="#2c3e50" stroke-width="2"/>
+                    <path d="M200,300 L250,280 L300,300 L350,280 L400,300 L450,280 L500,300 L550,280 L600,300 L650,280 L700,300 L750,280 L800,300 L800,350 L750,370 L700,360 L650,380 L600,370 L550,390 L500,380 L450,400 L400,390 L350,410 L300,400 L250,420 L200,410 L200,350 Z" 
+                          fill="#34495e" stroke="#2c3e50" stroke-width="2"/>
+                    
+                    
+                    <g class="city-marker" data-city="paris">
+                        <circle cx="450" cy="150" r="8" fill="#e74c3c" class="marker-circle"/>
+                        <circle cx="450" cy="150" r="12" fill="none" stroke="#e74c3c" stroke-width="2" class="marker-ring"/>
+                        <text x="450" y="130" text-anchor="middle" class="marker-label">Париж</text>
+                    </g>
+                    
+                    <g class="city-marker" data-city="tokyo">
+                        <circle cx="750" cy="200" r="8" fill="#3498db" class="marker-circle"/>
+                        <circle cx="750" cy="200" r="12" fill="none" stroke="#3498db" stroke-width="2" class="marker-ring"/>
+                        <text x="750" y="180" text-anchor="middle" class="marker-label">Токио</text>
+                    </g>
+                    
+                    <g class="city-marker" data-city="newyork">
+                        <circle cx="250" cy="150" r="8" fill="#2ecc71" class="marker-circle"/>
+                        <circle cx="250" cy="150" r="12" fill="none" stroke="#2ecc71" stroke-width="2" class="marker-ring"/>
+                        <text x="250" y="130" text-anchor="middle" class="marker-label">Нью-Йорк</text>
+                    </g>
+                    
+                    <g class="city-marker" data-city="sydney">
+                        <circle cx="800" cy="350" r="8" fill="#f39c12" class="marker-circle"/>
+                        <circle cx="800" cy="350" r="12" fill="none" stroke="#f39c12" stroke-width="2" class="marker-ring"/>
+                        <text x="800" y="330" text-anchor="middle" class="marker-label">Сидней</text>
+                    </g>
+                    
+                    <g class="city-marker" data-city="cairo">
+                        <circle cx="550" cy="250" r="8" fill="#9b59b6" class="marker-circle"/>
+                        <circle cx="550" cy="250" r="12" fill="none" stroke="#9b59b6" stroke-width="2" class="marker-ring"/>
+                        <text x="550" y="230" text-anchor="middle" class="marker-label">Каир</text>
+                    </g>
+                </svg>
+                
+                
+                <div class="city-info-panel" id="cityInfoPanel">
+                    <div class="city-info-header">
+                        <h3 id="cityName">Выберите город</h3>
+                        <span class="close-panel" onclick="closeCityInfo()">&times;</span>
+                    </div>
+                    <div class="city-info-content" id="cityInfoContent">
+                        <p>Нажмите на маркер города на карте, чтобы увидеть информацию о путешествии.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="timeline" class="section timeline-section">
+        <div class="container">
+            <h2 class="section-title">Хронология путешествий</h2>
+            <p class="section-subtitle">Мои приключения по миру</p>
+            
+            <div class="timeline">
+                <div class="timeline-item" data-year="2020">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2020 - Первое путешествие</h3>
+                        <p>Мое первое настоящее путешествие в Париж. Я был поражен красотой города и его архитектурой. Эйфелева башня, Лувр, Нотр-Дам - все это оставило неизгладимое впечатление.</p>
+                        <div class="timeline-images">
+                            <img src="https://placehold.co/200x150/e74c3c/ffffff?text=Париж" alt="Париж">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2021">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2021 - Азиатское приключение</h3>
+                        <p>Путешествие в Токио открыло мне совершенно новый мир. Я был очарован культурой, кухней и технологиями этой удивительной страны.</p>
+                        <div class="timeline-images">
+                            <img src="https://placehold.co/200x150/3498db/ffffff?text=Токио" alt="Токио">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2022">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2022 - Американский опыт</h3>
+                        <p>Нью-Йорк показал мне, что такое настоящая энергия большого города. Бродвей, Центральный парк, Статуя Свободы - незабываемые впечатления.</p>
+                        <div class="timeline-images">
+                            <img src="https://placehold.co/200x150/2ecc71/ffffff?text=Нью-Йорк" alt="Нью-Йорк">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2023">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2023 - Австралийские просторы</h3>
+                        <p>Сидней стал моим самым южным пунктом путешествий. Красота оперного театра и синева океана завораживают.</p>
+                        <div class="timeline-images">
+                            <img src="https://placehold.co/200x150/f39c12/ffffff?text=Сидней" alt="Сидней">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2024">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2024 - Африканские сафари</h3>
+                        <p>Каир и египетские пирамиды - моя последняя остановка. История этой древней цивилизации потрясла меня до глубины души.</p>
+                        <div class="timeline-images">
+                            <img src="https://placehold.co/200x150/9b59b6/ffffff?text=Каир" alt="Каир">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <h2 class="section-title">Навыки путешественника</h2>
+            <p class="section-subtitle">Мои компетенции в сфере туризма</p>
+            
+            <div class="skills-container">
+                <div class="skill-chart">
+                    <canvas id="skillsChart" width="400" height="400"></canvas>
+                </div>
+                
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Планирование маршрутов</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%; background: #3498db;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Знание языков</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%; background: #e74c3c;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Фотография</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%; background: #2ecc71;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Культурная адаптация</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%; background: #f39c12;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Выживание в дикой природе</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%; background: #9b59b6;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section id="stats" class="section stats-section">
+        <div class="container">
+            <h2 class="section-title">Статистика путешествий</h2>
+            <p class="section-subtitle">Мои достижения в путешествиях</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="stat-number" data-count="25">0</div>
+                    <div class="stat-label">Стран посещено</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="stat-number" data-count="5000">0</div>
+                    <div class="stat-label">Фотографий сделано</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="stat-number" data-count="150000">0</div>
+                    <div class="stat-label">Километров пройдено</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="stat-number" data-count="120">0</div>
+                    <div class="stat-label">Ночей в отелях</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>Travel Map</span>
+                </div>
+                <p>Интерактивная карта моих путешествий по миру</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Travel Map. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
